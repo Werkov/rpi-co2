@@ -1,0 +1,42 @@
+This is ApacheBench, Version 2.3 <$Revision$>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.42.162 (be patient)
+
+
+Server Software:        
+Server Hostname:        192.168.42.162
+Server Port:            8123
+
+Document Path:          /api/history/period?filter_entity_id=sun.sun
+Document Length:        1298 bytes
+
+Concurrency Level:      4
+Time taken for tests:   60.051 seconds
+Complete requests:      1187
+Failed requests:        0
+Total transferred:      1795390 bytes
+HTML transferred:       1543322 bytes
+Requests per second:    19.77 [#/sec] (mean)
+Time per request:       202.362 [ms] (mean)
+Time per request:       50.591 [ms] (mean, across all concurrent requests)
+Transfer rate:          29.20 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        3   18  15.7     14     204
+Processing:    35  183 196.7    177    3468
+Waiting:       35  181 197.1    176    3467
+Total:         39  201 197.1    204    3482
+
+Percentage of the requests served within a certain time (ms)
+  50%    204
+  66%    205
+  75%    205
+  80%    205
+  90%    241
+  95%    307
+  98%    307
+  99%    308
+ 100%   3482 (longest request)
