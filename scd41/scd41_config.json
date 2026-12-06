@@ -1,0 +1,8 @@
+{
+  "device": "/dev/i2c-1",
+  "measurement_mode": "low_power",
+  "temperature_offset": 0.0,
+  "altitude": 0,
+  "ambient_pressure": null,
+  "automatic_self_calibration": true
+}

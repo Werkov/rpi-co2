@@ -1,0 +1,33 @@
+command_line:
+  - sensor:
+      name: "SCD41 CO2"
+      unique_id: "scd41_co2"
+      command: "python3 /scd41/scd41_read.py"
+      scan_interval: 60
+      command_timeout: 35
+      unit_of_measurement: "ppm"
+      device_class: "carbon_dioxide"
+      state_class: "measurement"
+      value_template: "{{ value_json.co2 }}"
+      json_attributes:
+        - temperature
+        - humidity
+
+template:
+  - sensor:
+      - name: "SCD41 Temperature"
+        unique_id: "scd41_temperature"
+        unit_of_measurement: "°C"
+        device_class: "temperature"
+        state_class: "measurement"
+        state: "{{ state_attr('sensor.scd41_co2', 'temperature') }}"
+        availability: "{{ states('sensor.scd41_co2') not in ['unknown', 'unavailable'] }}"
+
+      - name: "SCD41 Humidity"
+        unique_id: "scd41_humidity"
+        unit_of_measurement: "%"
+        device_class: "humidity"
+        state_class: "measurement"
+        state: "{{ state_attr('sensor.scd41_co2', 'humidity') }}"
+        availability: "{{ states('sensor.scd41_co2') not in ['unknown', 'unavailable'] }}"
+
